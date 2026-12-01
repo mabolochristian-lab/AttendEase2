@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AttendEase</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <section id="loginView" class="login-shell">
+    <form id="loginForm" class="login-card">
+      <div class="brand-mark">
+        <svg class="brand-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <rect x="9" y="9" width="28" height="34" rx="5"></rect>
+          <path d="M17 9V6h12v6H17zM15 21h15M15 27h12M15 33h8"></path>
+          <circle cx="36" cy="35" r="9"></circle>
+          <path class="brand-check" d="m32 35 3 3 5-6"></path>
+        </svg>
+      </div>
+      <p class="eyebrow">Here, there, and accounted for.</p>
+      <h1>Welcome back</h1>
+      <p class="muted">Sign in to manage school records and attendance.</p>
+      <label>Username<input name="username" autocomplete="username" required></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+      <p id="loginError" class="error"></p>
+      <button class="primary" type="submit">Sign in</button>
+      <button id="showRegister" class="secondary" type="button">Create account</button>
+      <button id="showAdminSetup" class="secondary hidden" type="button">Set up administrator</button>
+    </form>
+
+    <form id="registerForm" class="login-card hidden">
+      <div class="brand-mark">
+        <svg class="brand-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <rect x="9" y="9" width="28" height="34" rx="5"></rect>
+          <path d="M17 9V6h12v6H17zM15 21h15M15 27h12M15 33h8"></path>
+          <circle cx="36" cy="35" r="9"></circle>
+          <path class="brand-check" d="m32 35 3 3 5-6"></path>
+        </svg>
+      </div>
+      <p class="eyebrow">AttendEase</p>
+      <h1>Create an account</h1>
+      <p class="muted">Teacher accounts can be assigned to sections by an administrator.</p>
+      <label>Employee Number<input name="employeeNo" autocomplete="off" required></label>
+      <label>First Name<input name="firstName" autocomplete="given-name" required></label>
+      <label>Last Name<input name="lastName" autocomplete="family-name" required></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      <label>Username<input name="username" autocomplete="username" required></label>
+      <label>Password<input name="password" type="password" autocomplete="new-password" minlength="8" required></label>
+      <p id="registerError" class="error"></p>
+      <button class="primary" type="submit">Create account</button>
+      <button id="backToLogin" class="secondary" type="button">Back to sign in</button>
+    </form>
+
+    <form id="adminSetupForm" class="login-card hidden">
+      <div class="brand-mark">
+        <svg class="brand-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <rect x="9" y="9" width="28" height="34" rx="5"></rect>
+          <path d="M17 9V6h12v6H17zM15 21h15M15 27h12M15 33h8"></path>
+          <circle cx="36" cy="35" r="9"></circle>
+          <path class="brand-check" d="m32 35 3 3 5-6"></path>
+        </svg>
+      </div>
+      <p class="eyebrow">AttendEase</p>
+      <h1>Administrator setup</h1>
+      <p class="muted">Enter the setup key configured by the server administrator.</p>
+      <label>Setup Key<input name="setupKey" type="password" autocomplete="off" required></label>
+      <label>Administrator Username<input name="username" autocomplete="username" required></label>
+      <label>Password<input name="password" type="password" autocomplete="new-password" minlength="8" required></label>
+      <p id="adminSetupError" class="error"></p>
+      <button class="primary" type="submit">Create administrator</button>
+      <button id="backFromAdminSetup" class="secondary" type="button">Back to sign in</button>
+    </form>
+  </section>
+
+  <div id="appView" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="sidebar-brand"><div class="brand-mark small">
+        <svg class="brand-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <rect x="9" y="9" width="28" height="34" rx="5"></rect>
+          <path d="M17 9V6h12v6H17zM15 21h15M15 27h12M15 33h8"></path>
+          <circle cx="36" cy="35" r="9"></circle>
+          <path class="brand-check" d="m32 35 3 3 5-6"></path>
+        </svg>
+      </div><div><strong>AttendEase</strong><span>Here, there, and accounted for.</span></div></div>
+      <nav id="nav"></nav>
+      <button id="logoutButton" class="nav-item logout">Logout</button>
+    </aside>
+    <main>
+      <header class="topbar"><div><p id="pageEyebrow">Overview</p><h1 id="pageTitle">Dashboard</h1></div><div id="userBadge" class="user-badge"></div></header>
+      <section id="content" class="content"></section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
